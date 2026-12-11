@@ -1,0 +1,5 @@
+# Pour modele/comparer_modeles.py et modele/entrainer_cnn.py (le reste du dossier n'a besoin que de numpy)
+# PyTorch CPU suffit (Python 3.14 supporté) :
+#   .venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
+numpy
+torch

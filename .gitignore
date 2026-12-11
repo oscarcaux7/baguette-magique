@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Système et éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Sorties régénérables
+notebooks/data_synth/
+notebooks/export_synthetique/
+modele/sortie/
+
+# Données d'autres élèves (dataset de classe unifié, 333 Mo) : pas à publier sans leur accord
+data/classe/
+
+# Dataset augmenté (50 Mo, 1200 CSV), régénéré à l'identique par
+#   python modele/augmenter_dataset.py --seed 20261211
+# et déjà publié sur la branche data_oscar du dépôt de classe
+data/traite/data_oscar/
+
+# Gros fichiers de données en général
+*.npz
+!modele/sortie_cnn/modele_cnn.npz
+*.h5
+*.zip
+*.tar.gz

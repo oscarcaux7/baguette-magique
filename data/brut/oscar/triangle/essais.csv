@@ -1,0 +1,37 @@
+fichier,classe,num_echantillon,session,statut,horodatage,calibration,orientation,alertes,lot
+oscar_triangle_001.csv,triangle,1,S1,ok,2026-12-09T17:26:21,,orientation_MPU-01_20261209T171244.json,,20261209T172618
+oscar_triangle_002.csv,triangle,2,S1,ok,2026-12-09T17:26:26,,orientation_MPU-01_20261209T171244.json,"fin coupee : dans les 100 dernieres ms la baguette tourne encore a 62 deg/s et accelere encore de 0.48 g (geste commence trop tard apres GO, ou trop lent)",20261209T172618
+oscar_triangle_003.csv,triangle,3,S1,ok,2026-12-09T17:26:31,,orientation_MPU-01_20261209T171244.json,,20261209T172618
+oscar_triangle_004.csv,triangle,4,S1,ok,2026-12-09T17:26:36,,orientation_MPU-01_20261209T171244.json,,20261209T172618
+oscar_triangle_005.csv,triangle,5,S1,ok,2026-12-09T17:26:40,,orientation_MPU-01_20261209T171244.json,"fin coupee : dans les 100 dernieres ms la baguette tourne encore a 12 deg/s et accelere encore de 0.30 g (geste commence trop tard apres GO, ou trop lent)",20261209T172618
+oscar_triangle_006.csv,triangle,6,S1,ok,2026-12-09T17:26:45,,orientation_MPU-01_20261209T171244.json,,20261209T172618
+oscar_triangle_007.csv,triangle,7,S1,ok,2026-12-09T17:26:50,,orientation_MPU-01_20261209T171244.json,,20261209T172618
+oscar_triangle_008.csv,triangle,8,S1,ok,2026-12-09T17:26:54,,orientation_MPU-01_20261209T171244.json,,20261209T172618
+oscar_triangle_009.csv,triangle,9,S1,ok,2026-12-09T17:26:59,,orientation_MPU-01_20261209T171244.json,,20261209T172618
+oscar_triangle_010.csv,triangle,10,S1,ok,2026-12-09T17:27:04,,orientation_MPU-01_20261209T171244.json,"fin coupee : dans les 100 dernieres ms la baguette tourne encore a 13 deg/s et accelere encore de 0.25 g (geste commence trop tard apres GO, ou trop lent)",20261209T172618
+oscar_triangle_011.csv,triangle,11,S1,ok,2026-12-09T17:33:09,,orientation_MPU-01_20261209T171244.json,"depart pas immobile : rotation moyenne 50 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration) | depart pas immobile : |a| varie de 0.20 g (ecart type) sur les 200 premieres ms (attendu < 0.05)",20261209T173305
+oscar_triangle_012.csv,triangle,12,S1,ok,2026-12-09T17:33:14,,orientation_MPU-01_20261209T171244.json,,20261209T173305
+oscar_triangle_013.csv,triangle,13,S1,ok,2026-12-09T17:33:19,,orientation_MPU-01_20261209T171244.json,,20261209T173305
+oscar_triangle_014.csv,triangle,14,S1,ok,2026-12-09T17:33:23,,orientation_MPU-01_20261209T171244.json,"fin coupee : dans les 100 dernieres ms la baguette tourne encore a 26 deg/s et accelere encore de 0.40 g (geste commence trop tard apres GO, ou trop lent)",20261209T173305
+oscar_triangle_015.csv,triangle,15,S1,ok,2026-12-09T17:33:28,,orientation_MPU-01_20261209T171244.json,"fin coupee : dans les 100 dernieres ms la baguette tourne encore a 47 deg/s et accelere encore de 0.45 g (geste commence trop tard apres GO, ou trop lent)",20261209T173305
+oscar_triangle_016.csv,triangle,16,S1,ok,2026-12-09T17:33:33,,orientation_MPU-01_20261209T171244.json,,20261209T173305
+oscar_triangle_017.csv,triangle,17,S1,ok,2026-12-09T17:33:37,,orientation_MPU-01_20261209T171244.json,,20261209T173305
+oscar_triangle_018.csv,triangle,18,S1,ok,2026-12-09T17:33:42,,orientation_MPU-01_20261209T171244.json,,20261209T173305
+oscar_triangle_019.csv,triangle,19,S1,ok,2026-12-09T17:33:47,,orientation_MPU-01_20261209T171244.json,,20261209T173305
+oscar_triangle_020.csv,triangle,20,S1,ok,2026-12-09T17:33:52,,orientation_MPU-01_20261209T171244.json,"fin coupee : dans les 100 dernieres ms la baguette tourne encore a 17 deg/s et accelere encore de 0.29 g (geste commence trop tard apres GO, ou trop lent)",20261209T173305
+oscar_triangle_021.csv,triangle,21,S1,ok,2026-12-11T14:32:26,,orientation_MPU-01_20261209T171244.json,,20261211T143159
+oscar_triangle_022.csv,triangle,22,S1,ok,2026-12-11T14:32:36,,orientation_MPU-01_20261209T171244.json,,20261211T143159
+oscar_triangle_023.csv,triangle,23,S1,ok,2026-12-11T14:32:40,,orientation_MPU-01_20261209T171244.json,"depart pas immobile : rotation moyenne 20 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration) | depart pas immobile : |a| varie de 0.06 g (ecart type) sur les 200 premieres ms (attendu < 0.05)",20261211T143159
+oscar_triangle_024.csv,triangle,24,S1,ok,2026-12-11T14:42:49,,orientation_MPU-01_20261211T143434.json,,20261211T144240
+oscar_triangle_025.csv,triangle,25,S1,ok,2026-12-11T14:43:03,,orientation_MPU-01_20261211T143434.json,,20261211T144240
+oscar_triangle_026.csv,triangle,26,S1,ok,2026-12-11T14:43:17,,orientation_MPU-01_20261211T143434.json,,20261211T144240
+oscar_triangle_027.csv,triangle,27,S1,ok,2026-12-11T14:46:15,,orientation_MPU-01_20261211T143434.json,"depart pas immobile : rotation moyenne 21 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration) | depart pas immobile : |a| varie de 0.06 g (ecart type) sur les 200 premieres ms (attendu < 0.05)",20261211T144611
+oscar_triangle_028.csv,triangle,28,S1,ok,2026-12-11T14:46:20,,orientation_MPU-01_20261211T143434.json,,20261211T144611
+oscar_triangle_029.csv,triangle,29,S1,ok,2026-12-11T14:46:25,,orientation_MPU-01_20261211T143434.json,,20261211T144611
+oscar_triangle_030.csv,triangle,30,S1,ok,2026-12-11T14:46:29,,orientation_MPU-01_20261211T143434.json,,20261211T144611
+oscar_triangle_031.csv,triangle,31,S1,ok,2026-12-11T14:46:34,,orientation_MPU-01_20261211T143434.json,,20261211T144611
+oscar_triangle_032.csv,triangle,32,S1,ok,2026-12-11T14:46:39,,orientation_MPU-01_20261211T143434.json,,20261211T144611
+oscar_triangle_033.csv,triangle,33,S1,ok,2026-12-11T14:46:44,,orientation_MPU-01_20261211T143434.json,"depart pas immobile : rotation moyenne 16 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration) | depart pas immobile : |a| varie de 0.12 g (ecart type) sur les 200 premieres ms (attendu < 0.05)",20261211T144611
+oscar_triangle_034.csv,triangle,34,S1,ok,2026-12-11T14:46:48,,orientation_MPU-01_20261211T143434.json,"depart pas immobile : rotation moyenne 19 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration) | depart pas immobile : |a| varie de 0.06 g (ecart type) sur les 200 premieres ms (attendu < 0.05)",20261211T144611
+oscar_triangle_035.csv,triangle,35,S1,ok,2026-12-11T14:46:53,,orientation_MPU-01_20261211T143434.json,,20261211T144611
+oscar_triangle_036.csv,triangle,36,S1,ok,2026-12-11T14:46:58,,orientation_MPU-01_20261211T143434.json,"depart pas immobile : rotation moyenne 36 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration) | depart pas immobile : |a| varie de 0.12 g (ecart type) sur les 200 premieres ms (attendu < 0.05)",20261211T144611

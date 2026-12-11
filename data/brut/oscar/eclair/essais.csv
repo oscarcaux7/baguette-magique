@@ -1,0 +1,32 @@
+fichier,classe,num_echantillon,session,statut,horodatage,calibration,orientation,alertes,lot
+oscar_eclair_001.csv,eclair,1,S1,ok,2026-12-09T17:15:45,,orientation_MPU-01_20261209T171244.json,"fin coupee : dans les 100 dernieres ms la baguette tourne encore a 89 deg/s et accelere encore de 1.04 g (geste commence trop tard apres GO, ou trop lent)",20261209T171541
+oscar_eclair_002.csv,eclair,2,S1,ok,2026-12-09T17:15:50,,orientation_MPU-01_20261209T171244.json,"fin coupee : dans les 100 dernieres ms la baguette tourne encore a 3 deg/s et accelere encore de 0.29 g (geste commence trop tard apres GO, ou trop lent) | depart pas immobile : rotation moyenne 55 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration) | depart pas immobile : |a| varie de 0.14 g (ecart type) sur les 200 premieres ms (attendu < 0.05)",20261209T171541
+oscar_eclair_003.csv,eclair,3,S1,ok,2026-12-09T17:15:54,,orientation_MPU-01_20261209T171244.json,,20261209T171541
+oscar_eclair_004.csv,eclair,4,S1,ok,2026-12-09T17:15:59,,orientation_MPU-01_20261209T171244.json,"fin coupee : dans les 100 dernieres ms la baguette tourne encore a 4 deg/s et accelere encore de 0.34 g (geste commence trop tard apres GO, ou trop lent) | depart pas immobile : rotation moyenne 43 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration) | depart pas immobile : |a| varie de 0.06 g (ecart type) sur les 200 premieres ms (attendu < 0.05)",20261209T171541
+oscar_eclair_005.csv,eclair,5,S1,ok,2026-12-09T17:16:04,,orientation_MPU-01_20261209T171244.json,,20261209T171541
+oscar_eclair_006.csv,eclair,6,S1,ok,2026-12-09T17:16:08,,orientation_MPU-01_20261209T171244.json,depart pas immobile : |a| varie de 0.09 g (ecart type) sur les 200 premieres ms (attendu < 0.05),20261209T171541
+oscar_eclair_007.csv,eclair,7,S1,ok,2026-12-09T17:16:13,,orientation_MPU-01_20261209T171244.json,,20261209T171541
+oscar_eclair_008.csv,eclair,8,S1,ok,2026-12-09T17:16:18,,orientation_MPU-01_20261209T171244.json,depart pas immobile : |a| varie de 0.07 g (ecart type) sur les 200 premieres ms (attendu < 0.05),20261209T171541
+oscar_eclair_009.csv,eclair,9,S1,ok,2026-12-09T17:16:22,,orientation_MPU-01_20261209T171244.json,,20261209T171541
+oscar_eclair_010.csv,eclair,10,S1,ok,2026-12-09T17:16:27,,orientation_MPU-01_20261209T171244.json,"depart pas immobile : rotation moyenne 30 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration) | depart pas immobile : |a| varie de 0.09 g (ecart type) sur les 200 premieres ms (attendu < 0.05)",20261209T171541
+oscar_eclair_011.csv,eclair,11,S1,ok,2026-12-09T17:17:33,,orientation_MPU-01_20261209T171244.json,,20261209T171729
+oscar_eclair_012.csv,eclair,12,S1,ok,2026-12-09T17:17:38,,orientation_MPU-01_20261209T171244.json,,20261209T171729
+oscar_eclair_013.csv,eclair,13,S1,ok,2026-12-09T17:17:42,,orientation_MPU-01_20261209T171244.json,,20261209T171729
+oscar_eclair_014.csv,eclair,14,S1,ok,2026-12-09T17:17:47,,orientation_MPU-01_20261209T171244.json,,20261209T171729
+oscar_eclair_015.csv,eclair,15,S1,ok,2026-12-09T17:17:52,,orientation_MPU-01_20261209T171244.json,,20261209T171729
+oscar_eclair_016.csv,eclair,16,S1,ok,2026-12-09T17:17:56,,orientation_MPU-01_20261209T171244.json,depart pas immobile : |a| varie de 0.10 g (ecart type) sur les 200 premieres ms (attendu < 0.05),20261209T171729
+oscar_eclair_017.csv,eclair,17,S1,ok,2026-12-09T17:18:01,,orientation_MPU-01_20261209T171244.json,depart pas immobile : |a| varie de 0.06 g (ecart type) sur les 200 premieres ms (attendu < 0.05),20261209T171729
+oscar_eclair_018.csv,eclair,18,S1,ok,2026-12-09T17:18:06,,orientation_MPU-01_20261209T171244.json,,20261209T171729
+oscar_eclair_019.csv,eclair,19,S1,ok,2026-12-09T17:18:11,,orientation_MPU-01_20261209T171244.json,,20261209T171729
+oscar_eclair_020.csv,eclair,20,S1,ok,2026-12-09T17:18:15,,orientation_MPU-01_20261209T171244.json,,20261209T171729
+oscar_eclair_021.csv,eclair,21,S1,ok,2026-12-11T14:32:02,,orientation_MPU-01_20261209T171244.json,,20261211T143159
+oscar_eclair_022.csv,eclair,22,S1,ok,2026-12-11T14:45:20,,orientation_MPU-01_20261211T143434.json,"depart pas immobile : rotation moyenne 78 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration) | depart pas immobile : |a| varie de 0.13 g (ecart type) sur les 200 premieres ms (attendu < 0.05)",20261211T144516
+oscar_eclair_023.csv,eclair,23,S1,ok,2026-12-11T14:45:25,,orientation_MPU-01_20261211T143434.json,,20261211T144516
+oscar_eclair_024.csv,eclair,24,S1,ok,2026-12-11T14:45:29,,orientation_MPU-01_20261211T143434.json,,20261211T144516
+oscar_eclair_025.csv,eclair,25,S1,ok,2026-12-11T14:45:34,,orientation_MPU-01_20261211T143434.json,,20261211T144516
+oscar_eclair_026.csv,eclair,26,S1,ok,2026-12-11T14:45:39,,orientation_MPU-01_20261211T143434.json,,20261211T144516
+oscar_eclair_027.csv,eclair,27,S1,ok,2026-12-11T14:45:44,,orientation_MPU-01_20261211T143434.json,,20261211T144516
+oscar_eclair_028.csv,eclair,28,S1,ok,2026-12-11T14:45:48,,orientation_MPU-01_20261211T143434.json,,20261211T144516
+oscar_eclair_029.csv,eclair,29,S1,ok,2026-12-11T14:45:53,,orientation_MPU-01_20261211T143434.json,,20261211T144516
+oscar_eclair_030.csv,eclair,30,S1,ok,2026-12-11T14:45:58,,orientation_MPU-01_20261211T143434.json,,20261211T144516
+oscar_eclair_031.csv,eclair,31,S1,ok,2026-12-11T14:46:03,,orientation_MPU-01_20261211T143434.json,,20261211T144516

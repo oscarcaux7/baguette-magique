@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Baguette magique</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --fond:#0d0f14; --surf:#151821; --surf2:#1c202b; --bord:#262b38; --txt:#e7e9ef; --doux:#8a92a6; --faible:#5d6578;
+    --acc:#8b9cff; --acc2:#6c7cf0; --ok:#3ecf8e; --ko:#ff6b6b; --att:#f5b14c;
+    --x:#ff6b9a; --y:#3ecf8e; --z:#5cb8ff; --rayon:12px;
+  }
+  * { box-sizing:border-box; }
+  html { color-scheme:dark; }
+  body { margin:0; font:14px/1.5 Inter, system-ui, sans-serif; background:var(--fond); color:var(--txt); }
+  code { font:12px ui-monospace, SFMono-Regular, monospace; background:var(--surf2); padding:2px 6px; border-radius:5px; color:#c8cde0; }
+
+  header { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:24px; padding:12px 24px;
+           background:rgba(13,15,20,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--bord); }
+  .logo { font-weight:650; letter-spacing:.2px; display:flex; align-items:center; gap:8px; }
+  .logo i { width:22px; height:22px; border-radius:7px; background:linear-gradient(135deg,var(--acc),#c084fc); display:inline-block; }
+  nav { display:flex; gap:2px; background:var(--surf); border:1px solid var(--bord); border-radius:10px; padding:3px; }
+  nav button { background:none; border:0; color:var(--doux); padding:6px 14px; border-radius:7px; font:inherit; cursor:pointer; }
+  nav button:hover { color:var(--txt); }
+  nav button.actif { background:var(--surf2); color:var(--txt); box-shadow:0 0 0 1px var(--bord) inset; }
+  .conn { margin-left:auto; display:flex; gap:8px; align-items:center; }
+  .puce { display:flex; align-items:center; gap:8px; padding:5px 12px; border-radius:999px; background:var(--surf); border:1px solid var(--bord); color:var(--doux); font-size:13px; white-space:nowrap; }
+  .puce b { width:8px; height:8px; border-radius:50%; background:var(--faible); }
+  .puce.on { color:var(--txt); } .puce.on b { background:var(--ok); box-shadow:0 0 8px var(--ok); }
+
+  main { padding:24px; max-width:1280px; margin:auto; }
+  .onglet { display:none; } .onglet.actif { display:block; }
+  .carte { background:var(--surf); border:1px solid var(--bord); border-radius:var(--rayon); padding:18px 20px; margin-bottom:16px; }
+  .carte h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--doux); font-weight:600; margin:0 0 14px; display:flex; align-items:center; gap:10px; }
+  .carte h2 .fin { margin-left:auto; text-transform:none; letter-spacing:0; font-weight:400; }
+  .ligne { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .grille { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px 14px; }
+  .deux { display:grid; grid-template-columns:minmax(0,1fr) 400px; gap:16px; }
+  .moitie { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:980px) { .deux, .moitie { grid-template-columns:1fr; } header { flex-wrap:wrap; } }
+
+  label { display:flex; flex-direction:column; gap:5px; font-size:12px; color:var(--doux); }
+  label.cc { flex-direction:row; align-items:center; gap:7px; color:var(--txt); font-size:13px; cursor:pointer; }
+  input, select { font:inherit; color:var(--txt); background:var(--surf2); border:1px solid var(--bord); border-radius:8px; padding:7px 10px; outline:none; }
+  input:focus, select:focus { border-color:var(--acc2); }
+  input[type=checkbox], input[type=radio] { accent-color:var(--acc); width:15px; height:15px; }
+  .b { font:inherit; color:var(--txt); background:var(--surf2); border:1px solid var(--bord); border-radius:8px; padding:7px 14px; cursor:pointer; white-space:nowrap; }
+  .b:hover { border-color:#3a4152; }
+  .b.p { background:var(--acc2); border-color:var(--acc2); color:#fff; } .b.p:hover { background:var(--acc); }
+  .b.ok { background:rgba(62,207,142,.14); border-color:rgba(62,207,142,.45); color:var(--ok); }
+  .b.ko { background:rgba(255,107,107,.12); border-color:rgba(255,107,107,.45); color:var(--ko); }
+  .b.fant { background:none; border-color:transparent; color:var(--doux); } .b.fant:hover { color:var(--txt); }
+  .b:disabled { opacity:.4; cursor:default; }
+  .b.gros { padding:12px 22px; font-size:15px; border-radius:10px; }
+
+  .doux { color:var(--doux); font-size:13px; } .faible { color:var(--faible); font-size:12px; }
+  .alerte { color:var(--ko); } .avert { color:var(--att); } .bon { color:var(--ok); }
+  .bandeau { display:block; padding:10px 12px; border-radius:9px; font-size:13px; margin-top:8px; }
+  .bandeau.alerte { background:rgba(255,107,107,.08); border:1px solid rgba(255,107,107,.25); color:#ffb3b3; }
+  .bandeau.avert { background:rgba(245,177,76,.08); border:1px solid rgba(245,177,76,.25); color:#f6cf8e; }
+  .bandeau.info { background:rgba(139,156,255,.07); border:1px solid rgba(139,156,255,.2); color:#c5ccf5; }
+  .bandeau.bon { background:rgba(62,207,142,.08); border:1px solid rgba(62,207,142,.25); color:#a6ebc9; }
+  .bandeau b { display:block; color:var(--txt); font-weight:600; }
+
+  canvas { width:100%; height:230px; display:block; }
+  .graphe { background:var(--surf2); border:1px solid var(--bord); border-radius:10px; padding:6px; }
+  .tuiles { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .tuile { background:var(--surf2); border:1px solid var(--bord); border-radius:10px; padding:10px 12px; }
+  .tuile span { font-size:11px; color:var(--doux); text-transform:uppercase; letter-spacing:.06em; display:flex; align-items:center; gap:6px; }
+  .tuile span i { width:8px; height:8px; border-radius:2px; display:inline-block; }
+  .tuile strong { font:600 16px ui-monospace, SFMono-Regular, monospace; font-variant-numeric:tabular-nums; }
+
+  table { border-collapse:collapse; width:100%; }
+  td, th { padding:9px 10px; border-bottom:1px solid var(--bord); text-align:left; font-variant-numeric:tabular-nums; vertical-align:middle; }
+  th { font-size:11px; color:var(--doux); font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
+  tr:last-child td { border-bottom:0; }
+  tbody tr.choisi td { background:rgba(139,156,255,.08); }
+  tbody tr.cliquable { cursor:pointer; } tbody tr.cliquable:hover td { background:var(--surf2); }
+  .barre { height:6px; background:var(--surf2); border-radius:3px; overflow:hidden; min-width:80px; }
+  .barre i { display:block; height:100%; background:linear-gradient(90deg,var(--acc2),var(--acc)); border-radius:3px; }
+  .etiq { font-size:11px; padding:2px 8px; border-radius:999px; background:var(--surf2); border:1px solid var(--bord); color:var(--doux); }
+  .etiq.acc { color:var(--acc); border-color:rgba(139,156,255,.35); }
+
+  .kbd { font:11px ui-monospace, monospace; border:1px solid var(--bord); border-bottom-width:2px; border-radius:5px; padding:1px 6px; color:var(--doux); }
+  .chip { display:inline-flex; align-items:center; gap:6px; padding:5px 6px 5px 12px; border-radius:999px; background:var(--surf2); border:1px solid var(--bord); font-weight:550; }
+  .chip button { background:none; border:0; color:var(--faible); cursor:pointer; font-size:15px; line-height:1; padding:0 4px; border-radius:50%; }
+  .chip button:hover { color:var(--ko); }
+  #nouvelleClasse { width:180px; border-style:dashed; border-radius:999px; padding:5px 12px; }
+  #perime { display:none; position:sticky; top:0; z-index:30; background:#3a2a10; color:#ffd89a; border-bottom:1px solid #6b4d1a; padding:10px 24px; font-size:14px; }
+  .etape .pose { font:600 13px ui-monospace, monospace; color:var(--acc); }
+
+  #toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#2a1a1d; border:1px solid rgba(255,107,107,.4); color:#ffc9c9; padding:10px 16px; border-radius:10px; display:none; z-index:20; max-width:80vw; }
+  details summary { cursor:pointer; color:var(--doux); font-size:13px; }
+  /* Collecte : scène = graphe en direct en fond, geste et chrono par dessus */
+  .scene { position:relative; border-radius:10px; overflow:hidden; background:var(--surf2); border:1px solid var(--bord); }
+  .scene canvas { height:340px; opacity:.85; }
+  .scene.bandes2 canvas { height:170px; }
+  .scene.bandes2 #cFond { border-bottom:1px dashed var(--bord); }
+  .scene:not(.bandes2) #cFond2 { display:none; }
+  .scene .bande { position:absolute; left:46px; font-size:11px; color:var(--faible); pointer-events:none; }
+  .surcouche { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; pointer-events:none; padding:10px; }
+  .surcouche .geste { font-size:56px; font-weight:780; letter-spacing:5px; line-height:1.05; margin:4px 0; color:#fff; text-shadow:0 2px 18px rgba(0,0,0,.9), 0 0 2px rgba(0,0,0,.9); }
+  .surcouche .chrono { font:800 84px/1 ui-monospace, SFMono-Regular, monospace; min-height:84px; color:#fff; text-shadow:0 2px 18px rgba(0,0,0,.9); font-variant-numeric:tabular-nums; }
+  .surcouche .consigne, .surcouche #sPropInfo { text-shadow:0 1px 8px rgba(0,0,0,.95); }
+  .surcouche .consigne { font-size:13px; color:var(--doux); margin-top:6px; }
+  .scene[data-phase=decompte] .surcouche .chrono { color:var(--att); }
+  .scene[data-phase=capture] .surcouche .chrono { color:var(--ok); }
+  .scene[data-phase=capture] .surcouche .geste::before { content:"● "; color:var(--ko); font-size:28px; vertical-align:middle; }
+  .scene[data-phase=pause] .surcouche .chrono { color:var(--att); }
+  .scene[data-phase=revue] .surcouche .chrono { font-size:44px; min-height:44px; }
+  .avance { position:absolute; left:0; right:0; bottom:0; height:4px; background:rgba(255,255,255,.04); }
+  .avance i { display:block; height:100%; width:0; background:var(--acc); }
+  .scene[data-phase=capture] .avance i { background:var(--ok); }
+  .commandes { display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+  .compteurs { gap:18px; font-variant-numeric:tabular-nums; margin-top:12px; }
+  .compteurs b { font:600 15px ui-monospace, SFMono-Regular, monospace; color:var(--txt); }
+  details.reglages summary { font-size:12px; }
+  #toast.info { background:#16203a; border-color:rgba(139,156,255,.4); color:#c5ccf5; }
+
+  /* Collecte : en-tête (niveau, série, record), onglets par classe avec anneau de progression */
+  .entete-col { gap:22px; }
+  .niveau { display:flex; align-items:center; gap:12px; }
+  .badge-niv { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; font:800 22px/1 ui-monospace, monospace;
+               background:linear-gradient(135deg,var(--acc2),#c084fc); color:#fff; box-shadow:0 4px 18px rgba(139,156,255,.35); }
+  .stats { display:flex; gap:8px; margin-left:auto; }
+  .stat { background:var(--surf2); border:1px solid var(--bord); border-radius:10px; padding:6px 12px; min-width:84px; }
+  .stat span { display:block; font-size:11px; color:var(--doux); }
+  .stat b { font:700 18px ui-monospace, monospace; font-variant-numeric:tabular-nums; display:inline-block; }
+  .stat b.pop { animation:pop .45s ease; }
+  @keyframes pop { 0% { transform:scale(1); } 40% { transform:scale(1.45); color:var(--att); } 100% { transform:scale(1); } }
+  .onglets-classes { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
+  .ong-c { display:flex; align-items:center; gap:10px; padding:7px 14px 7px 8px; border-radius:12px; background:var(--surf2);
+           border:1px solid var(--bord); color:var(--txt); font:inherit; cursor:pointer; text-align:left; transition:border-color .15s, transform .15s; }
+  .ong-c:hover:not(:disabled) { border-color:#3a4152; transform:translateY(-1px); }
+  .ong-c.actif { border-color:var(--c, var(--acc)); box-shadow:0 0 0 1px var(--c, var(--acc)) inset, 0 4px 16px rgba(0,0,0,.35); }
+  .ong-c:disabled { cursor:default; opacity:.55; }
+  .ong-c .nom { font-weight:650; display:block; line-height:1.2; }
+  .ong-c .cpt { font:12px ui-monospace, monospace; color:var(--doux); }
+  .ong-c .cle { font:10px ui-monospace, monospace; color:var(--faible); border:1px solid var(--bord); border-radius:4px; padding:0 4px; margin-left:4px; }
+  .ong-c.fini .cpt { color:var(--ok); }
+  .anneau circle { transition:stroke-dasharray .6s cubic-bezier(.2,.8,.2,1); }
+  .reglages-panneau { margin-top:14px; padding-top:14px; border-top:1px solid var(--bord); }
+  .focus { position:relative; width:150px; height:150px; margin:4px auto 10px; }
+  .focus-centre { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .focus-centre b { font:800 34px/1 ui-monospace, monospace; }
+  .focus-centre span { color:var(--doux); font-size:12px; margin-top:4px; }
+  .niveaux { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:6px 0 12px; }
+  .niv { font-size:11px; color:var(--faible); text-align:center; }
+  .niv .barre { height:8px; margin-bottom:4px; }
+  .niv.courant { color:var(--txt); font-weight:600; }
+  .niv.ferme .barre { opacity:.45; }
+  .liste-cl { display:grid; grid-template-columns:auto 1fr auto; gap:8px 10px; align-items:center; font-size:13px; }
+  .liste-cl .barre { height:7px; }
+  #sPalier { position:absolute; left:50%; top:14px; transform:translate(-50%,0) scale(.6); opacity:0; pointer-events:none; z-index:2;
+             font:800 26px/1.2 Inter, system-ui, sans-serif; color:#fff; text-align:center; max-width:92%; width:max-content;
+             background:rgba(17,19,27,.92); border:1px solid rgba(245,177,76,.6); border-radius:999px; padding:8px 22px;
+             box-shadow:0 6px 30px rgba(245,177,76,.25); transition:opacity .25s, transform .35s cubic-bezier(.2,1.6,.4,1); }
+  #sPalier.vu { opacity:1; transform:translate(-50%,0) scale(1); }
+  #confettis { position:fixed; inset:0; pointer-events:none; z-index:40; width:100vw; height:100vh; }
+  .repere-txt { font:12px ui-monospace, monospace; color:var(--doux); }
+
+  /* Revue : une carte par essai d'un batch */
+  .rv-cartes { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:12px; }
+  .rv-carte { background:var(--surf); border:1px solid var(--bord); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; transition:opacity .2s, border-color .2s; }
+  .rv-carte.rejet { border-color:rgba(255,107,107,.6); opacity:.55; }
+  .rv-carte.rejet .rv-dessins { filter:grayscale(1); }
+  .rv-tete { display:flex; align-items:center; gap:8px; }
+  .rv-tete i { width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .rv-tete .faible { margin-left:auto; }
+  .rv-dessins { display:grid; grid-template-columns:1fr 1fr; gap:6px; cursor:zoom-in; }
+  .rv-dessins canvas { height:120px; background:#0a0c11; border-radius:6px; }
+  .rv-dessins span { font-size:10px; color:var(--faible); }
+  .rv-mes { font-size:12px; color:var(--doux); font-variant-numeric:tabular-nums; }
+  .rv-badges { display:flex; flex-wrap:wrap; gap:4px; min-height:4px; }
+  .rv-badges span { font-size:11px; border-radius:6px; padding:1px 7px; border:1px solid; }
+  .rv-badges .ko { color:var(--ko); border-color:rgba(255,107,107,.45); background:rgba(255,107,107,.08); }
+  .rv-badges .att { color:var(--att); border-color:rgba(245,177,76,.45); background:rgba(245,177,76,.08); }
+  .rv-actions { display:flex; gap:6px; }
+  .rv-actions .b { flex:1; padding:4px 8px; font-size:12px; }
+  .rv-carte:not(.rejet) .rv-garder { box-shadow:0 0 0 1px var(--ok) inset; color:var(--ok); }
+  .rv-carte.rejet .rv-rejeter { box-shadow:0 0 0 1px var(--ko) inset; color:var(--ko); }
+
+  /* Rejeu : gestes enregistrés listés par classe, dessin de la pointe et baguette 3D */
+  .grille-rejeu { display:grid; grid-template-columns:minmax(260px,330px) minmax(0,1fr); gap:16px; align-items:start; }
+  @media (max-width:980px) { .grille-rejeu { grid-template-columns:1fr; } }
+  .rj-classes { display:flex; flex-direction:column; gap:6px; margin-top:12px; }
+  .rj-c { display:flex; align-items:center; gap:10px; width:100%; padding:7px 12px; border-radius:10px; background:var(--surf2);
+          border:1px solid var(--bord); color:var(--txt); font:inherit; cursor:pointer; text-align:left; }
+  .rj-c::before { content:""; width:9px; height:9px; border-radius:50%; background:var(--c); flex:none; }
+  .rj-c b { font-weight:650; }
+  .rj-c span { margin-left:auto; font:12px ui-monospace, monospace; color:var(--doux); }
+  .rj-c.actif { border-color:var(--c); box-shadow:0 0 0 1px var(--c) inset; }
+  .rj-c.vide { opacity:.55; }
+  .rj-nums { display:grid; grid-template-columns:repeat(auto-fill,minmax(46px,1fr)); gap:4px; margin-top:12px; max-height:290px; overflow:auto; padding-right:2px; }
+  .rj-nums button { font:12px ui-monospace, monospace; padding:4px 0; border-radius:6px; background:var(--surf2); border:1px solid var(--bord); color:var(--doux); cursor:pointer; }
+  .rj-nums button:hover { color:var(--txt); border-color:#3a4152; }
+  .rj-nums button.vu { color:var(--txt); border-color:var(--acc); background:rgba(139,156,255,.12); }
+  .rj-vues { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:12px; margin-top:12px; }
+  @media (max-width:1200px) { .rj-vues { grid-template-columns:1fr; } }
+  .rj-vues canvas { height:380px; background:#0a0c11; border-radius:8px; }
+  .rj-vues h3 { margin:0 0 6px; font-size:12px; font-weight:600; color:var(--doux); }
+  #rj-vue3d { cursor:grab; }
+  #rj-liste { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  #rj-liste .b { padding:3px 10px; font-size:12px; }
+  #rj-liste .b.actif { border-color:currentColor; box-shadow:0 0 0 1px currentColor inset; }
+  #rj-curseur { flex:1; min-width:160px; accent-color:var(--acc); }
+  #rj-temps { font:13px ui-monospace, monospace; color:var(--doux); min-width:64px; }
+  .rj-info div { margin:3px 0; }
+  .rj-info b { color:var(--txt); font-weight:600; }
+  .fichier-local { cursor:pointer; color:var(--doux); } .fichier-local input { display:none; }
+  .fichier-local.charge { color:var(--ok); }
+  .lien-rejeu { background:none; border:0; padding:0; cursor:pointer; }
+  .lien-rejeu:hover code { color:var(--txt); box-shadow:0 0 0 1px var(--acc) inset; }
+  #rj-glisser { position:fixed; inset:0; background:rgba(139,156,255,.12); border:3px dashed var(--acc); display:none; align-items:center; justify-content:center; font-size:20px; pointer-events:none; z-index:30; }
+
+  /* Test modèle */
+  .tm-res { font:800 64px/1.1 Inter, system-ui, sans-serif; text-align:center; min-height:72px; margin:6px 0; }
+  .tm-res.ok { color:var(--ok); } .tm-res.non { color:var(--att); }
+  .tm-sous { text-align:center; color:var(--doux); min-height:22px; }
+  .tm-barre { display:grid; grid-template-columns:90px 1fr 48px; gap:10px; align-items:center; margin:6px 0; }
+  .tm-fond { background:var(--surf2); height:16px; border-radius:5px; overflow:hidden; }
+  .tm-plein { background:var(--acc2); height:100%; transition:width .25s; }
+  .tm-plein.gagne { background:var(--ok); }
+  .tm-jauge { height:8px; background:var(--surf2); border-radius:4px; overflow:hidden; margin-top:6px; }
+  .tm-jauge div { height:100%; background:var(--acc); transition:width .1s; }
+  #tm-hist div { padding:3px 0; border-bottom:1px solid var(--bord); font-variant-numeric:tabular-nums; }
+  #tm-signal { width:100%; height:240px; }
+</style>
+</head>
+<body>
+<div id="perime"></div>
+<header>
+  <div class="logo"><i></i>Baguette magique</div>
+  <nav>
+    <button data-o="temps" class="actif">Temps réel</button>
+    <button data-o="calib">Calibration</button>
+    <button data-o="collecte">Collecte</button>
+    <button data-o="revue">Revue</button>
+    <button data-o="rejeu">Rejeu</button>
+    <button data-o="modele">Test modèle</button>
+  </nav>
+  <div class="conn">
+    <div class="puce" id="puce"><b></b><span id="puceTxt">déconnectée</span></div>
+    <select id="ports" style="max-width:280px"></select>
+    <button class="b fant" id="rafraichir" title="Rafraîchir les ports">↻</button>
+    <button class="b p" id="connecter">Connecter</button>
+  </div>
+</header>
+
+<main>
+<section class="carte" id="panneauConn">
+  <h2>Connexion de la carte <span class="fin faible" id="cfg"></span></h2>
+  <div id="diag" class="doux">Recherche des ports…</div>
+  <details style="margin-top:12px">
+    <summary>Options avancées</summary>
+    <div class="ligne" style="margin-top:10px">
+      <label class="cc"><input type="checkbox" id="tousPorts"> afficher aussi les ports série internes (ttyS…)</label>
+      <input id="portLibre" placeholder="port à la main, ex /dev/ttyACM0" size="30">
+    </div>
+  </details>
+</section>
+
+<!-- ============================================================ TEMPS REEL -->
+<section class="onglet actif" id="o-temps">
+  <div class="carte">
+    <div class="ligne">
+      <button class="b p" id="live">▶ Démarrer le flux</button>
+      <label class="cc"><input type="checkbox" id="affCal"> valeurs calibrées</label>
+      <span class="faible" id="calAff"></span>
+      <label class="cc" title="axes de la baguette (+X pointe, +Y gauche, +Z composants) au lieu de ceux du capteur"><input type="checkbox" id="affRep" checked> repère baguette</label>
+      <span class="faible" id="repAff"></span>
+      <span style="margin-left:auto"></span>
+      <label class="cc">fenêtre <select id="fenetre"><option value="300">3 s</option><option value="500" selected>5 s</option><option value="1000">10 s</option></select></label>
+      <label class="cc">zoom accel <select id="echA"><option value="auto" selected>auto</option><option>1</option><option>2</option><option>4</option><option>8</option></select></label>
+      <label class="cc">zoom translation <select id="echL"><option value="auto" selected>auto</option><option>0.5</option><option>1</option><option>2</option><option>4</option></select></label>
+      <label class="cc">zoom gyro <select id="echG"><option value="auto" selected>auto</option><option>250</option><option>500</option><option>1000</option></select></label>
+    </div>
+  </div>
+  <div class="deux">
+    <div>
+      <div class="carte"><h2>Accéléromètre brut <span class="fin faible">g, gravité comprise · plage capteur ±<span class="plA">8</span> g</span></h2><div class="graphe"><canvas id="cA"></canvas></div></div>
+      <div class="carte"><h2>3 translations <span class="fin faible">accélération sans la gravité, g · repère affiché</span></h2><div class="graphe"><canvas id="cL"></canvas></div>
+        <p class="faible" style="margin:8px 0 0">L'accéléromètre mesure gravité et mouvement mélangés. L'orientation (fusion avec le gyro) dit où est la gravité : on la retire, il reste l'accélération due aux translations (lx avance vers la pointe, ly vers la gauche, lz côté composants). À plat et immobile, les trois restent près de 0.</p></div>
+      <div class="carte"><h2>3 rotations (gyroscope) <span class="fin faible">°/s · plage capteur ±<span class="plG">1000</span> °/s</span></h2><div class="graphe"><canvas id="cG"></canvas></div></div>
+    </div>
+    <div>
+      <div class="carte">
+        <h2>Baguette 3D : rotations et translations <span class="fin"><button class="b fant" id="zero3d" title="Remet le cap (lacet) et le déplacement à zéro">⟲ remettre à zéro</button></span></h2>
+        <div class="graphe" style="padding:0"><canvas id="c3d" style="height:330px;cursor:grab"></canvas></div>
+        <div class="ligne faible" style="margin-top:8px;justify-content:space-between" id="angles"></div>
+        <p class="faible" style="margin:8px 0 0">Rotations : fusion gyro et accéléro (filtre de Madgwick). Le roulis et le tangage sont fiables ; le cap (lacet) dérive lentement car le MPU6050 n'a pas de boussole : remets à zéro en pointant la baguette devant toi. Translations : la baguette se déplace avec l'accélération sans gravité intégrée deux fois, puis revient au centre en une seconde environ. C'est le sens du déplacement, pas une position : sans repère extérieur, la double intégration dérive de plusieurs dizaines de cm en 2 s. Glisse pour tourner la vue.</p>
+      </div>
+      <div class="carte">
+        <h2>Dessin de la pointe</h2>
+        <div class="graphe" style="padding:0"><canvas id="cDessin" style="height:300px"></canvas></div>
+        <div class="ligne faible" style="margin-top:8px">
+          <label class="cc">traînée <select id="dessinDuree"><option value="1">1 s</option><option value="2" selected>2 s</option><option value="4">4 s</option></select></label>
+          <label class="cc"><input type="checkbox" id="dessinGarder"> garder le tracé</label>
+          <span style="margin-left:auto"></span>
+          <button class="b fant" id="dessinEffacer">effacer</button>
+          <button class="b fant" data-aller="rejeu" title="rejouer en dessin les gestes enregistrés">rejeu des gestes →</button>
+        </div>
+        <p class="faible" style="margin:8px 0 0">La direction de la pointe vue de face, comme un laser sur un mur (degrés, quadrillage tous les 15°). Pas la position : intégrer deux fois l'accéléro dérive de plusieurs dizaines de cm en 2 s. Le centre suit la direction moyenne de la pointe, car le cap n'a pas de référence.</p>
+      </div>
+      <div class="carte">
+        <h2>En direct <span class="fin faible" id="freq"></span></h2>
+        <div class="tuiles" id="tuiles"></div>
+        <p class="faible" style="margin-top:14px" id="repExplication"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CALIBRATION -->
+<section class="onglet" id="o-calib">
+  <div class="carte">
+    <h2>Capteur</h2>
+    <div class="ligne" style="align-items:flex-end">
+      <label>id carte <input id="cIdCarte" class="idCarte" placeholder="ESP-03" size="12"></label>
+      <label>id capteur <input id="cIdCapteur" class="idCapteur" placeholder="MPU-03" size="12"></label>
+      <p class="faible" style="flex:1;min-width:260px;margin:0 0 0 10px">Méthode commune (<code>docs/calibration.md</code>) : biais gyro sur 3 s immobile, puis chaque axe de l'accéléro à +1 g et −1 g. Les CSV restent bruts, la calibration est un JSON à part copié dans chaque session. Laisse chauffer la carte 2 à 3 minutes avant.</p>
+    </div>
+  </div>
+  <div class="carte">
+    <h2>Repère de la baguette <span class="fin faible" id="rActif"></span></h2>
+    <p class="faible" style="margin:0 0 10px">Les axes suivent la baguette : <b>+X vers la pointe</b> (le bout où est le MPU), <b>+Z côté composants</b>, <b>+Y à gauche</b> quand la pointe est devant toi.
+      Deux poses immobiles de 2 s : je regarde quel axe du capteur voit la gravité, donc le sens de soudure du MPU n'a pas d'importance. Les CSV restent bruts (axes du capteur), le repère est un JSON à part copié à côté des fichiers.</p>
+    <table id="rPoses"><tbody></tbody></table>
+    <div class="ligne" style="margin-top:12px">
+      <button class="b p" id="rCalculer">Calculer et sauver le repère</button>
+      <button class="b fant" id="rEffacer">Effacer les poses</button>
+    </div>
+    <div id="rRes" style="margin-top:10px"></div>
+  </div>
+  <div class="moitie">
+    <div class="carte">
+      <h2>Mesures <span class="fin faible">on ne touche pas la baguette pendant la mesure</span></h2>
+      <table class="etape" id="cEtapes"><tbody></tbody></table>
+      <div class="ligne" style="margin-top:16px">
+        <label class="cc"><input type="radio" name="meth" value="6_positions" checked> 6 positions</label>
+        <label class="cc"><input type="radio" name="meth" value="a_plat"> une seule pose (à plat)</label>
+        <label class="cc"><input type="radio" name="meth" value="gyro_seul"> gyro seul</label>
+      </div>
+      <div class="ligne" style="margin-top:12px">
+        <button class="b p" id="cCalculer">Calculer et sauver</button>
+        <button class="b fant" id="cEffacer">Effacer les mesures</button>
+      </div>
+    </div>
+    <div class="carte">
+      <h2>Calibration active</h2>
+      <div id="cRes" class="doux">Rien de chargé.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ COLLECTE -->
+<section class="onglet" id="o-collecte">
+  <div class="carte">
+    <div class="ligne entete-col">
+      <div class="niveau"><span class="badge-niv" id="kNiv">1</span>
+        <div><b id="kNivTitre">Niveau 1</b><div class="faible" id="kNivTxt"></div></div></div>
+      <div class="stats">
+        <div class="stat" title="essais ok d'affilée, sans raté ni annulation"><span>🔥 d'affilée</span><b id="kSerie">0</b></div>
+        <div class="stat"><span>🏅 record</span><b id="kRecord">0</b></div>
+        <div class="stat"><span>aujourd'hui</span><b id="kJour">0</b></div>
+        <div class="stat"><span>total</span><b id="kTotal">0</b></div>
+      </div>
+      <button class="b fant" id="kRegl" title="profil, classes, rythme, sons">⚙ Réglages</button>
+    </div>
+    <div class="onglets-classes" id="kOnglets"></div>
+    <div id="sAlertes"></div>
+    <div id="kReglages" class="reglages-panneau" hidden>
+      <div class="grille">
+        <label>personne <input id="pPersonne" disabled></label>
+        <label>main <select id="pMain"><option>droite</option><option>gauche</option></select></label>
+        <label>id carte <input id="pIdCarte" class="idCarte"></label>
+        <label>id capteur <input id="pIdCapteur" class="idCapteur"></label>
+        <label>support <input id="pSupport"></label>
+      </div>
+      <div class="faible" style="margin:14px 0 6px">Classes (un dossier et 200 fichiers chacune)</div>
+      <div class="ligne" id="chips"></div>
+      <div class="ligne" style="margin-top:14px;align-items:flex-end">
+        <label>préparation (s) <input id="bPrepa" type="number" min="0.5" max="10" step="0.1" value="0.8" style="width:80px"></label>
+        <label>décompte (s par chiffre) <input id="bDecompte" type="number" min="0.2" max="2" step="0.05" value="0.35" style="width:80px"></label>
+        <label>revue (s) <input id="bRevue" type="number" min="0.3" max="10" step="0.1" value="0.8" style="width:80px"></label>
+        <label>fond <select id="sFondMode"><option value="deux" selected>rotations et translations</option><option value="rot">rotations (gyro)</option><option value="lin">translations (sans gravité)</option><option value="brut">accéléromètre brut</option></select></label>
+        <label class="cc"><input type="checkbox" id="bSons" checked> sons</label>
+      </div>
+      <p class="faible" id="pDossier" style="margin-bottom:0"></p>
+    </div>
+  </div>
+
+  <div class="deux">
+    <div class="carte">
+      <div class="scene" id="sScene" data-phase="">
+        <canvas id="cFond"></canvas>
+        <canvas id="cFond2"></canvas>
+        <span class="bande" id="sBande1" style="top:4px"></span><span class="bande" id="sBande2" style="top:174px"></span>
+        <div class="surcouche">
+          <div class="doux" id="sPropInfo">connecte la carte pour commencer</div>
+          <div class="geste" id="sGeste">—</div>
+          <div class="chrono" id="sChrono"></div>
+          <div class="consigne" id="sConsigne">Pose neutre : coude à 90°, baguette horizontale devant toi, composants en haut, immobile au GO.</div>
+        </div>
+        <div id="sPalier"></div>
+        <div class="avance"><i id="sAvance"></i></div>
+      </div>
+      <div id="sPause" class="bandeau avert" style="display:none"></div>
+      <div class="commandes">
+        <div class="ligne">
+          <button class="b p gros" id="bLancer" disabled>▶ Lancer</button>
+          <button class="b" id="bPause" style="display:none">⏸ Pause</button>
+          <button class="b fant" id="bStop" style="display:none">■ Arrêter</button>
+          <span class="ligne" id="bOptSerie"><label class="cc">série de <select id="bSerieN"><option>5</option><option selected>10</option><option>20</option><option>50</option></select></label></span>
+          <label class="cc" title="temps mort entre deux prises : préparation (retour à la pose neutre immobile), 3 2 1, revue. Les pauses de 30 s tous les 10 essais restent.">rythme <select id="bRythme">
+            <option value="eclair">éclair (~2 s entre prises)</option><option value="rapide" selected>rapide (~3 s)</option><option value="normal">normal (~4 s)</option><option value="calme">calme (~5 s)</option><option value="perso">perso (réglages ⚙)</option></select></label>
+          <span class="ligne" id="bOptMelange">
+            <label class="cc" title="essais ok par classe dans chaque manche"><input id="bParClasse" type="number" min="1" max="50" value="5" style="width:60px"> par classe</label>
+            <span class="faible">×</span>
+            <label class="cc"><input id="bManches" type="number" min="1" max="20" value="4" style="width:60px"> manches</label>
+          </span>
+          <button class="b" id="sEnr" disabled title="un seul essai, décidé à la main (E)">● Un essai</button>
+        </div>
+        <div class="faible" id="bPlan"></div>
+        <div><button class="b" data-aller="revue" title="une carte par essai du dernier batch : garder ou rejeter">▦ Revoir le dernier batch en cartes</button></div>
+      </div>
+      <div id="bProgres" style="display:none">
+        <div class="ligne compteurs" id="bCompteurs"></div>
+        <div class="barre" style="margin-top:8px"><i id="bBarre" style="width:0%"></i></div>
+      </div>
+      <div class="faible" style="margin-top:12px"><span class="kbd">Espace</span> lancer, pause, reprendre · <span class="kbd">Entrée</span> ok · <span class="kbd">X</span> raté · <span class="kbd">E</span> un essai · <span class="kbd">Échap</span> arrêter · <span class="kbd">0</span>…<span class="kbd">9</span> ou <span class="kbd">←</span><span class="kbd">→</span> changer d'onglet. Pendant un batch, un essai sans alerte bloquante est validé seul à la fin de la revue.</div>
+    </div>
+    <div>
+      <div class="carte">
+        <h2 id="kFocusTitre">Progression</h2>
+        <div id="kFocus"></div>
+      </div>
+      <div class="carte">
+        <h2>Dernier essai <span class="fin faible" id="sResInfo"></span></h2>
+        <div id="sRes" style="display:none">
+          <div class="faible">3 rotations · °/s</div>
+          <div class="graphe"><canvas id="cEssai" style="height:110px"></canvas></div>
+          <div class="faible" style="margin-top:6px">3 translations · accélération sans gravité, g</div>
+          <div class="graphe"><canvas id="cEssaiL" style="height:110px"></canvas></div>
+          <div class="doux" id="sMesures" style="margin-top:8px"></div>
+          <div id="sResTxt" style="margin:10px 0"></div>
+          <div class="ligne" style="justify-content:center">
+            <button class="b ok" id="sOk">✓ OK</button>
+            <button class="b ko" id="sRate">✗ Raté</button>
+          </div>
+        </div>
+        <div id="sResVide" class="faible">Aucun essai pour l'instant.</div>
+        <div class="ligne" style="margin-top:12px;justify-content:space-between">
+          <button class="b fant" id="sAnnuler" disabled title="le dernier essai validé part dans data/rejets, son numéro sera repris">↶ Annuler le dernier ok</button>
+        </div>
+        <div class="faible" id="sDerniers" style="margin-top:6px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============================================================ REVUE -->
+<section class="onglet" id="o-revue">
+  <div class="carte">
+    <h2>Revue d'un batch <span class="fin"><button class="b fant" id="rvRafraichir" title="relire le dossier">↻</button></span></h2>
+    <div class="ligne">
+      <label class="cc">batch <select id="rvLot" style="max-width:420px"></select></label>
+      <span class="doux" id="rvResume"></span>
+      <span style="margin-left:auto"></span>
+      <label class="cc"><input type="checkbox" id="rvAlertes"> seulement les essais avec alerte</label>
+      <button class="b" id="rvToutGarder">Tout garder</button>
+      <button class="b ko" id="rvAppliquer" disabled>Rejeter la sélection</button>
+    </div>
+    <p class="faible" style="margin:10px 0 0">Une carte par essai réussi : à gauche les <b>3 rotations</b> (direction de la pointe vue de face, en degrés), à droite les <b>3 translations</b> (déplacement estimé vu de face, en cm, indicatif), dessous les mesures et les alertes. « Rejeter » marque la carte ; « Rejeter la sélection » déplace ces fichiers dans <code>data/rejets</code> (rien n'est effacé) et leurs numéros seront repris par les prochains essais ok. Clic sur les dessins : ouvrir dans le Rejeu.</p>
+  </div>
+  <div class="rv-cartes" id="rvCartes"></div>
+</section>
+
+<!-- ============================================================ REJEU -->
+<section class="onglet" id="o-rejeu">
+  <div class="grille-rejeu">
+    <div>
+      <div class="carte">
+        <h2>Gestes enregistrés <span class="fin"><button class="b fant" id="rjRafraichir" title="relire le dossier">↻</button></span></h2>
+        <div class="faible" id="rjDossier" style="overflow-wrap:anywhere"></div>
+        <div class="rj-classes" id="rjClasses"></div>
+        <div class="ligne" style="margin-top:12px">
+          <button class="b" id="rjDerniers" title="superpose les 10 derniers gestes de la classe : même sens, même départ ?">10 derniers superposés</button>
+          <button class="b fant" id="rjTous" title="superpose tous les gestes de la classe">tous</button>
+        </div>
+        <div class="rj-nums" id="rjNums"></div>
+        <div class="faible" style="margin-top:10px">Clic : rejouer · <span class="kbd">Maj</span>+clic : ajouter à la superposition · <span class="kbd">Espace</span> lecture · <span class="kbd">↑</span><span class="kbd">↓</span> geste suivant</div>
+      </div>
+      <div class="carte">
+        <h2>Geste affiché</h2>
+        <div class="rj-info doux" id="rjInfo">Aucun geste affiché.</div>
+      </div>
+      <details class="carte">
+        <summary class="doux" style="cursor:pointer">Ouvrir un CSV d'ailleurs (camarade, ancien format)</summary>
+        <div class="ligne" style="margin-top:10px;flex-direction:column;align-items:flex-start;gap:6px">
+          <label class="fichier-local" id="rj-lblCsv">CSV du geste (un ou plusieurs) <input type="file" id="rj-csv" accept=".csv" multiple></label>
+          <label class="fichier-local" id="rj-lblCal">calibration.json (option) <input type="file" id="rj-cal" accept=".json"></label>
+          <label class="fichier-local" id="rj-lblRep">orientation.json (option) <input type="file" id="rj-rep" accept=".json"></label>
+          <span class="faible">Glisser les fichiers sur la page marche aussi.</span>
+        </div>
+      </details>
+    </div>
+    <div class="carte">
+      <div class="ligne">
+        <button class="b p" id="rj-jouer">▶ Jouer</button>
+        <select id="rj-vitesse"><option value="0.25">× 0,25</option><option value="0.5">× 0,5</option><option value="1" selected>× 1</option></select>
+        <input type="range" id="rj-curseur" min="0" max="1000" value="1000">
+        <span id="rj-temps">0,00 s</span>
+        <label class="cc doux"><input type="checkbox" id="rj-superposer"> superposer</label>
+      </div>
+      <div id="rj-liste"></div>
+      <span id="rj-erreur" style="color:var(--ko)"></span>
+      <div class="rj-vues">
+        <div><h3>3 rotations : direction de la pointe vue de face (degrés)</h3><canvas id="rj-vue2d"></canvas></div>
+        <div><h3>3 translations : déplacement estimé vu de face (cm, indicatif)</h3><canvas id="rj-vueT"></canvas></div>
+        <div><h3>Baguette en 3D, rotation et déplacement (glisser pour tourner)</h3><canvas id="rj-vue3d"></canvas></div>
+        <div><h3>Les 6 axes du geste, repère baguette</h3><canvas id="rj-vue6"></canvas></div>
+      </div>
+      <p class="faible" style="margin:12px 0 0"><b>Rotations</b> (fiables) : comme un laser au bout de la baguette projeté sur un mur en face de toi, à droite et en haut, en degrés ; sans boussole, « devant » est la direction moyenne de la pointe. <b>Translations</b> : l'accélération sans la gravité (courbes lx ly lz) est fiable à quelques centièmes de g ; le déplacement en cm vient de deux intégrations, avec une vitesse forcée à zéro au départ et à la fin du geste. Il donne la forme et le sens du mouvement du bras, pas une position : 1° d'erreur d'orientation laisse 0,017 g de gravité, soit 15 à 20 cm d'erreur en 1,5 s, et bien plus sans calibration. Point vert : départ, carré rouge : fin, trait fin quand ça va vite, zone bleutée : le mouvement. Chaque geste est rejoué avec la calibration et le repère notés dans <code>essais.csv</code>.</p>
+    </div>
+  </div>
+</section>
+<section class="onglet" id="o-modele">
+  <div class="deux">
+    <div>
+      <div class="carte">
+        <h2>Geste reconnu <span class="fin faible" id="tm-info"></span></h2>
+        <div class="tm-res" id="tm-res">…</div>
+        <div class="tm-sous" id="tm-sous">fais un geste</div>
+        <div id="tm-barres" style="margin-top:14px"></div>
+      </div>
+      <div class="carte">
+        <h2>Fenêtre de 2 s réellement classée (accéléro en haut, gyro en bas)</h2>
+        <canvas id="tm-signal"></canvas>
+      </div>
+    </div>
+    <div>
+      <div class="carte">
+        <h2>Déclenchement</h2>
+        <div id="tm-etat" class="doux">…</div>
+        <div class="tm-jauge"><div id="tm-jauge"></div></div>
+        <div class="faible" style="margin-top:4px">rotation (biais retiré) <b id="tm-rot">0</b> °/s, départ à <span id="tm-dep-aff">50</span></div>
+        <div class="ligne" style="margin-top:12px">
+          <label>Seuil de rejet <input id="tm-seuil" type="number" min="0" max="1" step="0.05" style="width:70px"></label>
+          <label>Départ °/s <input id="tm-depart" type="number" min="10" max="500" step="5" style="width:70px"></label>
+        </div>
+        <p class="faible" style="margin:12px 0 0">Le CNN int8 tourne sur le PC avec <b>exactement</b> le même calcul que la carte (vérifié bit pour bit), sur le flux du firmware de collecte : rien à reflasher. Pars immobile, fais le geste, puis immobilise la baguette 0,4 s : c'est ce calme qui déclenche la reconnaissance.</p>
+      </div>
+      <div class="carte">
+        <h2>Historique <span class="fin"><button class="b fant" id="tm-effacer">effacer</button></span></h2>
+        <div id="tm-hist" style="max-height:340px; overflow:auto"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="rj-glisser">Déposer CSV et JSON</div>
+
+<div id="toast"></div>
+<canvas id="confettis"></canvas>
+<script src="/web/orientation.js"></script>
+<script src="/web/trajectoire.js"></script>
+<script src="/web/dessin_direct.js"></script>
+<script src="/web/mouvement.js"></script>
+<script src="/web/rejeu.js"></script>
+<script src="/web/test_modele.js"></script>
+<script src="/web/app.js"></script>
+</body>
+</html>

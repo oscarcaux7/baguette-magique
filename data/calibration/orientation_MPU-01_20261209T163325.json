@@ -1,0 +1,54 @@
+{
+  "format": "baguette_repere_v1",
+  "date": "2026-12-09T16:33:25",
+  "id_capteur": "MPU-01",
+  "id_carte": "XIAO-01",
+  "repere": "baguette : +X pointe, +Y gauche, +Z composants",
+  "matrice": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      -1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1
+    ]
+  ],
+  "lisible": [
+    "x_baguette = y_capteur",
+    "y_baguette = -x_capteur",
+    "z_baguette = z_capteur"
+  ],
+  "inclinaison_deg": {
+    "pointe_haut": 8.2,
+    "a_plat": 5.1
+  },
+  "mesures": {
+    "pointe_haut": {
+      "accel_moy_g": [
+        0.0268,
+        1.0159,
+        0.1431
+      ],
+      "axe": "+y",
+      "confiance": 0.99
+    },
+    "a_plat": {
+      "accel_moy_g": [
+        -0.0921,
+        0.0413,
+        1.1208
+      ],
+      "axe": "+z",
+      "confiance": 0.996
+    }
+  },
+  "formule": "v_baguette = matrice . v_capteur (accel en g, gyro en deg/s, apres calibration)"
+}

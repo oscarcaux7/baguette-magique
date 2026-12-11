@@ -1,0 +1,18 @@
+{
+  "personne": "oscar",
+  "main": "droite",
+  "id_carte": "XIAO-01",
+  "id_capteur": "MPU-01",
+  "support": "breadboard",
+  "classes": [
+    "cercle",
+    "eclair",
+    "triangle",
+    "huit",
+    "expe"
+  ],
+  "format": "un CSV par mouvement : personne_classe_num.csv",
+  "protocole_version": "0.1",
+  "freq_mesuree_hz": 100.0,
+  "record_serie": 50
+}

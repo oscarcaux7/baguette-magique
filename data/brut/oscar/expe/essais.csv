@@ -1,0 +1,28 @@
+fichier,classe,num_echantillon,session,statut,horodatage,calibration,orientation,alertes,lot
+oscar_expe_001.csv,expe,1,S1,ok,2026-12-11T14:23:46,,orientation_MPU-01_20261209T171244.json,,20261211T142342
+oscar_expe_002.csv,expe,2,S1,ok,2026-12-11T14:23:50,,orientation_MPU-01_20261209T171244.json,,20261211T142342
+oscar_expe_003.csv,expe,3,S1,ok,2026-12-11T14:23:55,,orientation_MPU-01_20261209T171244.json,"depart pas immobile : rotation moyenne 52 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration)",20261211T142342
+oscar_expe_004.csv,expe,4,S1,ok,2026-12-11T14:24:00,,orientation_MPU-01_20261209T171244.json,"depart pas immobile : rotation moyenne 32 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration)",20261211T142342
+oscar_expe_005.csv,expe,5,S1,ok,2026-12-11T14:24:04,,orientation_MPU-01_20261209T171244.json,,20261211T142342
+oscar_expe_006.csv,expe,6,S1,ok,2026-12-11T14:24:09,,orientation_MPU-01_20261209T171244.json,,20261211T142342
+oscar_expe_007.csv,expe,7,S1,ok,2026-12-11T14:24:14,,orientation_MPU-01_20261209T171244.json,,20261211T142342
+oscar_expe_008.csv,expe,8,S1,ok,2026-12-11T14:24:19,,orientation_MPU-01_20261209T171244.json,"depart pas immobile : rotation moyenne 74 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration)",20261211T142342
+oscar_expe_009.csv,expe,9,S1,ok,2026-12-11T14:24:23,,orientation_MPU-01_20261209T171244.json,,20261211T142342
+oscar_expe_010.csv,expe,10,S1,ok,2026-12-11T14:24:28,,orientation_MPU-01_20261209T171244.json,"depart pas immobile : rotation moyenne 17 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration)",20261211T142342
+oscar_expe_011.csv,expe,11,S1,ok,2026-12-11T14:24:45,,orientation_MPU-01_20261209T171244.json,"depart pas immobile : rotation moyenne 35 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration)",20261211T142441
+oscar_expe_012.csv,expe,12,S1,ok,2026-12-11T14:24:49,,orientation_MPU-01_20261209T171244.json,"depart pas immobile : rotation moyenne 16 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration)",20261211T142441
+oscar_expe_013.csv,expe,13,S1,ok,2026-12-11T14:24:54,,orientation_MPU-01_20261209T171244.json,,20261211T142441
+oscar_expe_014.csv,expe,14,S1,ok,2026-12-11T14:24:59,,orientation_MPU-01_20261209T171244.json,,20261211T142441
+oscar_expe_015.csv,expe,15,S1,ok,2026-12-11T14:25:04,,orientation_MPU-01_20261209T171244.json,,20261211T142441
+oscar_expe_016.csv,expe,16,S1,ok,2026-12-11T14:25:08,,orientation_MPU-01_20261209T171244.json,,20261211T142441
+oscar_expe_017.csv,expe,17,S1,ok,2026-12-11T14:25:13,,orientation_MPU-01_20261209T171244.json,,20261211T142441
+oscar_expe_018.csv,expe,18,S1,ok,2026-12-11T14:25:18,,orientation_MPU-01_20261209T171244.json,,20261211T142441
+oscar_expe_019.csv,expe,19,S1,ok,2026-12-11T14:25:22,,orientation_MPU-01_20261209T171244.json,,20261211T142441
+oscar_expe_020.csv,expe,20,S1,ok,2026-12-11T14:25:27,,orientation_MPU-01_20261209T171244.json,"depart pas immobile : rotation moyenne 27 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration)",20261211T142441
+oscar_expe_021.csv,expe,21,S1,ok,2026-12-11T14:26:02,,orientation_MPU-01_20261209T171244.json,"depart pas immobile : rotation moyenne 21 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration)",20261211T142558
+oscar_expe_022.csv,expe,22,S1,ok,2026-12-11T14:26:06,,orientation_MPU-01_20261209T171244.json,"depart pas immobile : rotation moyenne 28 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration)",20261211T142558
+oscar_expe_023.csv,expe,23,S1,ok,2026-12-11T14:26:11,,orientation_MPU-01_20261209T171244.json,"depart pas immobile : rotation moyenne 23 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration)",20261211T142558
+oscar_expe_024.csv,expe,24,S1,ok,2026-12-11T14:26:16,,orientation_MPU-01_20261209T171244.json,,20261211T142558
+oscar_expe_025.csv,expe,25,S1,ok,2026-12-11T14:32:21,,orientation_MPU-01_20261209T171244.json,,20261211T143159
+oscar_expe_026.csv,expe,26,S1,ok,2026-12-11T14:42:58,,orientation_MPU-01_20261211T143434.json,,20261211T144240
+oscar_expe_027.csv,expe,27,S1,ok,2026-12-11T14:43:13,,orientation_MPU-01_20261211T143434.json,,20261211T144240

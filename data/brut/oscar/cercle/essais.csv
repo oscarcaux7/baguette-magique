@@ -1,0 +1,35 @@
+fichier,classe,num_echantillon,session,statut,horodatage,calibration,orientation,alertes,lot
+oscar_cercle_001.csv,cercle,1,S1,ok,2026-12-09T17:09:04,,orientation_MPU-01_20261209T163325.json,"fin coupee : dans les 100 dernieres ms la baguette tourne encore a 23 deg/s et accelere encore de 0.26 g (geste commence trop tard apres GO, ou trop lent) | depart pas immobile : rotation moyenne 33 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration)",20261209T170858
+oscar_cercle_002.csv,cercle,2,S1,ok,2026-12-09T17:09:10,,orientation_MPU-01_20261209T163325.json,,20261209T170858
+oscar_cercle_003.csv,cercle,3,S1,ok,2026-12-09T17:09:17,,orientation_MPU-01_20261209T163325.json,"depart pas immobile : rotation moyenne 19 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration) | depart pas immobile : |a| varie de 0.05 g (ecart type) sur les 200 premieres ms (attendu < 0.05)",20261209T170858
+oscar_cercle_004.csv,cercle,4,S1,ok,2026-12-09T17:09:24,,orientation_MPU-01_20261209T163325.json,"fin coupee : dans les 100 dernieres ms la baguette tourne encore a 69 deg/s et accelere encore de 0.17 g (geste commence trop tard apres GO, ou trop lent)",20261209T170858
+oscar_cercle_005.csv,cercle,5,S1,ok,2026-12-09T17:09:31,,orientation_MPU-01_20261209T163325.json,"fin coupee : dans les 100 dernieres ms la baguette tourne encore a 34 deg/s et accelere encore de 0.28 g (geste commence trop tard apres GO, ou trop lent)",20261209T170858
+oscar_cercle_006.csv,cercle,6,S1,ok,2026-12-09T17:09:38,,orientation_MPU-01_20261209T163325.json,,20261209T170858
+oscar_cercle_007.csv,cercle,7,S1,ok,2026-12-09T17:09:45,,orientation_MPU-01_20261209T163325.json,,20261209T170858
+oscar_cercle_008.csv,cercle,8,S1,ok,2026-12-09T17:09:52,,orientation_MPU-01_20261209T163325.json,depart pas immobile : |a| varie de 0.05 g (ecart type) sur les 200 premieres ms (attendu < 0.05),20261209T170858
+oscar_cercle_009.csv,cercle,9,S1,ok,2026-12-09T17:09:58,,orientation_MPU-01_20261209T163325.json,,20261209T170858
+oscar_cercle_010.csv,cercle,10,S1,ok,2026-12-09T17:10:05,,orientation_MPU-01_20261209T163325.json,,20261209T170858
+oscar_cercle_011.csv,cercle,11,S1,ok,2026-12-09T17:14:14,,orientation_MPU-01_20261209T171244.json,,20261209T171410
+oscar_cercle_012.csv,cercle,12,S1,ok,2026-12-09T17:14:18,,orientation_MPU-01_20261209T171244.json,,20261209T171410
+oscar_cercle_013.csv,cercle,13,S1,ok,2026-12-09T17:14:23,,orientation_MPU-01_20261209T171244.json,,20261209T171410
+oscar_cercle_014.csv,cercle,14,S1,ok,2026-12-09T17:14:28,,orientation_MPU-01_20261209T171244.json,,20261209T171410
+oscar_cercle_015.csv,cercle,15,S1,ok,2026-12-09T17:14:32,,orientation_MPU-01_20261209T171244.json,"depart pas immobile : rotation moyenne 68 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration) | depart pas immobile : |a| varie de 0.06 g (ecart type) sur les 200 premieres ms (attendu < 0.05)",20261209T171410
+oscar_cercle_016.csv,cercle,16,S1,ok,2026-12-09T17:14:37,,orientation_MPU-01_20261209T171244.json,"fin coupee : dans les 100 dernieres ms la baguette tourne encore a 50 deg/s et accelere encore de 0.33 g (geste commence trop tard apres GO, ou trop lent)",20261209T171410
+oscar_cercle_017.csv,cercle,17,S1,ok,2026-12-09T17:14:42,,orientation_MPU-01_20261209T171244.json,,20261209T171410
+oscar_cercle_018.csv,cercle,18,S1,ok,2026-12-09T17:14:47,,orientation_MPU-01_20261209T171244.json,"depart pas immobile : rotation moyenne 17 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration) | depart pas immobile : |a| varie de 0.10 g (ecart type) sur les 200 premieres ms (attendu < 0.05)",20261209T171410
+oscar_cercle_019.csv,cercle,19,S1,ok,2026-12-09T17:14:51,,orientation_MPU-01_20261209T171244.json,,20261209T171410
+oscar_cercle_020.csv,cercle,20,S1,ok,2026-12-09T17:14:56,,orientation_MPU-01_20261209T171244.json,depart pas immobile : |a| varie de 0.05 g (ecart type) sur les 200 premieres ms (attendu < 0.05),20261209T171410
+oscar_cercle_021.csv,cercle,21,S1,ok,2026-12-11T14:32:07,,orientation_MPU-01_20261209T171244.json,,20261211T143159
+oscar_cercle_022.csv,cercle,22,S1,ok,2026-12-11T14:32:31,,orientation_MPU-01_20261209T171244.json,"fin coupee : dans les 100 dernieres ms la baguette tourne encore a 193 deg/s et accelere encore de 0.54 g (geste commence trop tard apres GO, ou trop lent)",20261211T143159
+oscar_cercle_023.csv,cercle,23,S1,ok,2026-12-11T14:42:44,,orientation_MPU-01_20261211T143434.json,,20261211T144240
+oscar_cercle_024.csv,cercle,24,S1,ok,2026-12-11T14:43:08,,orientation_MPU-01_20261211T143434.json,,20261211T144240
+oscar_cercle_025.csv,cercle,25,S1,ok,2026-12-11T14:43:58,,orientation_MPU-01_20261211T143434.json,"depart pas immobile : rotation moyenne 34 deg/s sur les 200 premieres ms (attendu < 15, biais gyro non retire faute de calibration) | depart pas immobile : |a| varie de 0.07 g (ecart type) sur les 200 premieres ms (attendu < 0.05)",20261211T144354
+oscar_cercle_026.csv,cercle,26,S1,ok,2026-12-11T14:44:03,,orientation_MPU-01_20261211T143434.json,,20261211T144354
+oscar_cercle_027.csv,cercle,27,S1,ok,2026-12-11T14:44:07,,orientation_MPU-01_20261211T143434.json,,20261211T144354
+oscar_cercle_028.csv,cercle,28,S1,ok,2026-12-11T14:44:12,,orientation_MPU-01_20261211T143434.json,,20261211T144354
+oscar_cercle_029.csv,cercle,29,S1,ok,2026-12-11T14:44:17,,orientation_MPU-01_20261211T143434.json,,20261211T144354
+oscar_cercle_030.csv,cercle,30,S1,ok,2026-12-11T14:44:21,,orientation_MPU-01_20261211T143434.json,,20261211T144354
+oscar_cercle_031.csv,cercle,31,S1,ok,2026-12-11T14:44:26,,orientation_MPU-01_20261211T143434.json,,20261211T144354
+oscar_cercle_032.csv,cercle,32,S1,ok,2026-12-11T14:44:31,,orientation_MPU-01_20261211T143434.json,,20261211T144354
+oscar_cercle_033.csv,cercle,33,S1,ok,2026-12-11T14:44:36,,orientation_MPU-01_20261211T143434.json,,20261211T144354
+oscar_cercle_034.csv,cercle,34,S1,ok,2026-12-11T14:44:40,,orientation_MPU-01_20261211T143434.json,,20261211T144354

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baguette magique : rejeu du geste</title>
+<style>
+  :root {
+    --fond:#0d0f14; --surf:#151821; --surf2:#1c202b; --bord:#262b38; --txt:#e7e9ef; --doux:#8a92a6; --faible:#5d6578;
+    --acc:#8b9cff; --ok:#3ecf8e; --ko:#ff6b6b; --att:#f5b14c; --x:#ff6b9a; --y:#3ecf8e; --z:#5cb8ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--txt); font: 14px/1.45 system-ui, sans-serif; }
+  header { padding: 14px 20px; border-bottom: 1px solid var(--bord); display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  h1 { font-size: 16px; margin: 0 12px 0 0; font-weight: 600; }
+  label.fichier { background: var(--surf2); border: 1px solid var(--bord); border-radius: 8px; padding: 6px 10px; cursor: pointer; color: var(--doux); }
+  label.fichier input { display: none; }
+  label.fichier.charge { color: var(--ok); border-color: #2c5a46; }
+  main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; padding: 14px 20px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .panneau { background: var(--surf); border: 1px solid var(--bord); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .panneau h2 { margin: 0; font-size: 13px; font-weight: 600; color: var(--doux); text-transform: uppercase; letter-spacing: .04em; }
+  canvas { width: 100%; height: 460px; display: block; border-radius: 8px; background: #0a0c11; }
+  #vue3d { cursor: grab; }
+  .commandes { display: flex; gap: 10px; align-items: center; padding: 0 20px 6px; flex-wrap: wrap; }
+  button, select { background: var(--surf2); color: var(--txt); border: 1px solid var(--bord); border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  button:hover { border-color: var(--acc); }
+  input[type=range] { flex: 1; min-width: 200px; accent-color: var(--acc); }
+  #temps { font-family: ui-monospace, monospace; color: var(--doux); min-width: 80px; }
+  #liste { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 20px 10px; }
+  #liste button.actif { border-color: var(--acc); color: var(--acc); }
+  .note a { color: var(--acc); }
+  .note { color: var(--faible); font-size: 12.5px; padding: 0 20px 18px; max-width: 980px; }
+  .note b { color: var(--doux); font-weight: 600; }
+  #erreur { color: var(--ko); }
+  #glisser { position: fixed; inset: 0; background: rgba(139,156,255,.12); border: 3px dashed var(--acc); display: none; align-items: center; justify-content: center; font-size: 20px; pointer-events: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Rejeu du geste</h1>
+  <label class="fichier" id="lblCsv">CSV du geste (un ou plusieurs)<input type="file" id="csv" accept=".csv" multiple></label>
+  <label class="fichier" id="lblCal">calibration.json (option)<input type="file" id="cal" accept=".json"></label>
+  <label class="fichier" id="lblRep">orientation.json (option)<input type="file" id="rep" accept=".json"></label>
+  <span id="erreur"></span>
+</header>
+<div id="liste"></div>
+<div class="commandes">
+  <button id="jouer">▶ Jouer</button>
+  <select id="vitesse"><option value="0.25">× 0,25</option><option value="0.5">× 0,5</option><option value="1" selected>× 1</option></select>
+  <input type="range" id="curseur" min="0" max="1000" value="1000">
+  <span id="temps">0,00 s</span>
+  <label style="color:var(--doux)"><input type="checkbox" id="superposer"> superposer tous les CSV</label>
+</div>
+<main>
+  <section class="panneau">
+    <h2>Dessin : pointe de la baguette, vue de face (degrés)</h2>
+    <canvas id="vue2d"></canvas>
+  </section>
+  <section class="panneau">
+    <h2>Translations : déplacement estimé vu de face (cm, indicatif)</h2>
+    <canvas id="vueT"></canvas>
+  </section>
+  <section class="panneau">
+    <h2>Baguette en 3D, rotation et déplacement (glisser pour tourner)</h2>
+    <canvas id="vue3d"></canvas>
+  </section>
+  <section class="panneau">
+    <h2>Les 6 axes : 3 rotations, 3 translations</h2>
+    <canvas id="vue6"></canvas>
+  </section>
+</main>
+<p class="note">
+  <b>Ce que montre le dessin.</b> La direction de la pointe, comme un laser accroché au bout de la baguette et projeté sur un mur en face de toi :
+  à droite, en haut, en degrés. Pas la position de la baguette dans la pièce : elle demanderait d'intégrer deux fois l'accéléro, et une erreur
+  d'orientation de 1° donne déjà plus de 30 cm d'erreur au bout de 2 s (voir <code>modele/trajectoire.py --derive</code>).
+  <b>Cap.</b> Sans magnétomètre, « devant » n'a pas de référence : le dessin est tourné pour que la direction moyenne de la pointe soit au centre.
+  <b>Repère.</b> Sans <code>orientation.json</code>, on suppose que l'axe X du capteur est la pointe. Sans <code>calibration.json</code>, le biais du gyro n'est pas retiré et le dessin dérive un peu.
+  Les gestes enregistrés sont aussi dans l'onglet <a href="/">Rejeu</a> de la page principale, listés par classe.
+  Glisser des fichiers sur la page marche aussi. Point vert : départ ; carré rouge : fin.
+</p>
+<div id="glisser">Déposer CSV et JSON</div>
+
+<script src="trajectoire.js"></script>
+<script src="mouvement.js"></script>
+<script src="rejeu.js"></script>
+<script>RejeuVue();</script>
+</body>
+</html>
